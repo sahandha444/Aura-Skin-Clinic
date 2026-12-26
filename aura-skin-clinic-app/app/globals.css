@@ -121,7 +121,7 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
   }
 }
 .masthead[data-interior="true"], .masthead[data-scrolled="true"] {
-  --nav-background: #2a201cf2;
+  --nav-background: var(--ink);
   --nav-fade: #2a201c33;
   --nav-link: var(--ivory);
   --nav-accent: var(--gold);
