@@ -19,6 +19,7 @@
   --font-agraham: "Agraham", var(--display);
   --margin: clamp(1.25rem, 5vw, 6rem);
   --masthead-height: 5.25rem;
+  --site-pattern: url("/Pattern.svg?v=2");
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
@@ -165,7 +166,7 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("/Pattern.svg?v=2") center / cover no-repeat;
+  background: var(--site-pattern) center / cover no-repeat;
   opacity: .09;
   -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
   mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
@@ -871,15 +872,16 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 /* A more focused homepage and compact footer on phones and small tablets. */
 @media (max-width: 800px) {
   .home-hero { grid-template-rows: auto auto; padding-bottom: 0; }
-  .hero-copy { padding: 2.25rem var(--margin) 1.5rem; text-align: center; }
-  .clinic-name { margin-left: 0; font-size: clamp(1.75rem, 7cqi, 3.5rem); line-height: 1.35; }
+  .hero-copy { padding: 1.25rem var(--margin) 1rem; text-align: center; }
+  .clinic-name { margin-left: 0; font-size: clamp(1.4rem, 6cqi, 2.5rem); line-height: 1.25; }
   .family-care { margin-top: .85rem; font-size: clamp(1.25rem, 4.5vw, 1.75rem); }
   .skin-clinic { margin-top: .2rem; font-size: clamp(2rem, 8vw, 3rem); }
-  .doctor-credit { margin: .75rem 0 0; font-size: 1.1rem; }
+  .doctor-credit { margin: .5rem 0 0; font-size: 1rem; }
+  .hero-specialties { margin: 1rem 0; font-size: clamp(.75rem, 2.8vw, 1rem); line-height: 1.5; letter-spacing: .08em; }
   .hero-actions { max-width: 22rem; margin-inline: auto; flex-direction: column; align-items: stretch; gap: .75rem; }
   .hero-actions .button { justify-content: center; min-height: 50px; font-size: 1rem; border-radius: .3rem; }
   .hero-actions .text-link { align-self: center; display: inline-flex; align-items: center; font-size: .95rem; }
-  .hero-location { justify-content: center; margin-top: 1.25rem; }
+  .hero-location { justify-content: center; margin-top: .75rem; }
   .hero-video { width: 100%; max-width: none; height: auto; aspect-ratio: 4 / 3; min-height: 0; justify-self: stretch; border-radius: 0; }
   .hero-video > video { object-position: center; }
   .hero-video::after { background: linear-gradient(180deg, var(--ink), #2a201c80 18%, transparent 50%), linear-gradient(0deg, #2a201cd9, transparent 45%); }
@@ -928,7 +930,7 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
   .hero-video { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 360px) {
-  .hero-copy { padding-top: 1.75rem; }
+  .hero-copy { padding-top: 1rem; }
   .home-introduction { column-gap: .5rem; }
 }
 
