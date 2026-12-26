@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import IntroductionReveal from "./introduction-reveal";
-import girlPortrait from "../public/logo/girl-cutout.png";
-import boyPortrait from "../public/logo/boy-cutout.png";
+import femalePortrait from "../public/home/female.png";
+import malePortrait from "../public/home/male.png";
 
 export default function Home() {
   return (
@@ -23,7 +23,7 @@ export default function Home() {
               <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
-            Isadeen town, Matara
+            Issadeen town, Matara
             </Link>
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function Home() {
       <IntroductionReveal>
         <div className="campaign-portrait portrait-woman">
           <Image
-            src={girlPortrait}
+            src={femalePortrait}
             alt="Portrait of a woman"
             fill
             sizes="(max-width: 800px) 42vw, 25vw"
@@ -45,12 +45,10 @@ export default function Home() {
         </div>
         <div className="introduction-copy">
           <h2 id="introduction-title">
-            For women.<br />For men. <em style={{ color: 'var(--saddle-brown)' }}>For you.</em>
+            For women.<br />For men. For everyone.
           </h2>
           <p>
-            We bring skin, hair, body and aesthetic care together with family
-            healthcare. Our unisex services welcome women and men, with care
-            tailored to your individual needs.
+            At Aura skin, hair, & cosmetic clinic, we bring together professional skin care, hair care, laser treatments, aesthetic and body-contouring services alongside family healthcare.
           </p>
           <Link className="button button-outline" href="/services">
             Explore our services
@@ -58,7 +56,7 @@ export default function Home() {
         </div>
         <div className="campaign-portrait portrait-man">
           <Image
-            src={boyPortrait}
+            src={malePortrait}
             alt="Portrait of a man"
             fill
             sizes="(max-width: 800px) 42vw, 25vw"

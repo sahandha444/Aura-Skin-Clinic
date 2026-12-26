@@ -1,3 +1,7 @@
+export function serviceId(category: string, service: string) {
+  return category + "-" + service.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
 export const serviceCategories = [
   {
     "name": "Skin",
@@ -30,6 +34,16 @@ export const serviceCategories = [
       "Hair PRP/PRF",
       "Micro needling",
       "High frequency"
+    ]
+  },
+  {
+    "name": "Laser",
+    "id": "laser",
+    "services": [
+      "Laser pigmentation removal",
+      "Laser hair reduction",
+      "Laser tattoo removal",
+      "Laser skin resurfacing"
     ]
   },
   {

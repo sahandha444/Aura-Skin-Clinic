@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { serviceCategories } from "./data";
+import { serviceCategories, serviceId } from "./data";
 import BeforeAfter from "./before-after";
 import AnimatedDetails from "./animated-details";
 import { getWhatsAppUrl } from "../whatsapp";
@@ -9,24 +9,32 @@ import { aestheticTreatmentDetails, bodyTreatmentDetails, hairTreatmentDetails, 
 
 export default function ServiceDetails() {
   useEffect(() => {
-    const revealCategory = () => {
-      const id = window.location.hash.slice(1);
-      if (!serviceCategories.some(category => category.id === id)) return;
-      const category = document.getElementById(id);
-      if (category instanceof HTMLDetailsElement) category.open = true;
+    const collapseOtherCategories = (event: Event) => {
+      const expanded = (event as CustomEvent<HTMLDetailsElement>).detail;
+      document.querySelectorAll<HTMLDetailsElement>(".service-category").forEach(category => {
+        if (category !== expanded) category.dispatchEvent(new Event("service-collapse"));
+      });
     };
+    window.addEventListener("service-category-expand", collapseOtherCategories);
+    const reveal = (id: string) => {
+      const target = document.getElementById(id);
+      const category = target?.closest(".service-category");
+      if (!target || !category) return;
+      category.dispatchEvent(new Event("service-reveal"));
+      if (target !== category) target.dispatchEvent(new Event("service-reveal"));
+    };
+    const revealCategory = () => reveal(window.location.hash.slice(1));
     revealCategory();
     window.addEventListener("hashchange", revealCategory);
     const revealLinkedCategory = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
       const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
       const id = link?.getAttribute("href")?.slice(1);
-      if (!serviceCategories.some(category => category.id === id)) return;
-      const category = document.getElementById(id!);
-      if (category instanceof HTMLDetailsElement) category.open = true;
+      if (id) reveal(id);
     };
     document.addEventListener("click", revealLinkedCategory);
     return () => {
+      window.removeEventListener("service-category-expand", collapseOtherCategories);
       window.removeEventListener("hashchange", revealCategory);
       document.removeEventListener("click", revealLinkedCategory);
     };
@@ -43,7 +51,7 @@ export default function ServiceDetails() {
           <div className="service-treatment-list">
             {category.id === "family-healthcare" ? (
               <ul className="family-service-list">
-                {category.services.map(service => <li key={service}>{service}</li>)}
+                {category.services.map(service => <li id={serviceId(category.id, service)} key={service}>{service}</li>)}
               </ul>
             ) : category.services.map(service => {
               const treatment = category.id === "skin"
@@ -51,9 +59,9 @@ export default function ServiceDetails() {
                 : category.id === "hair-care" ? hairTreatmentDetails[service]
                 : category.id === "body-care" ? bodyTreatmentDetails[service]
                 : category.id === "aesthetic" ? aestheticTreatmentDetails[service] : undefined;
-              if (!treatment) return <p className="treatment-name" key={service}>{service}</p>;
+              if (!treatment) return <p className="treatment-name" id={serviceId(category.id, service)} key={service}>{service}</p>;
               return (
-                <AnimatedDetails className="treatment-detail" key={service}>
+                <AnimatedDetails className="treatment-detail" id={serviceId(category.id, service)} key={service}>
                   <summary>
                     <h3>{service}</h3>
                     <span className="accordion-icon" aria-hidden="true" />

@@ -30,7 +30,7 @@ export default function About() {
 
       <section className="about-clinic" aria-labelledby="about-clinic-title">
         <div className="about-copy">
-          <h2 id="about-clinic-title">Our clinic in Isadeen Town</h2>
+          <h2 id="about-clinic-title">Our clinic in Issadeen Town</h2>
           <p>Aura is located on Sri Rathanapala Mawatha in Isadeen Town, Matara, near the Matara–Akuressa Highway.</p>
         </div>
         <div className="about-visit-details">
