@@ -986,3 +986,21 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
   .about-doctor, .about-clinic { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .about-doctor-photo { width: 80%; max-width: 22.4rem; justify-self: center; }
 }
+
+/* Share the hero artwork across page surfaces without covering media or controls. */
+body, .home-introduction, .doctor-introduction, .mobile-menu {
+  --pattern-surface: var(--ivory);
+}
+.masthead { --pattern-surface: var(--nav-background, var(--ivory)); }
+.site-footer { --pattern-surface: var(--ink); }
+.contact-panel { --pattern-surface: #fffcf7; }
+.about-visit-details { --pattern-surface: #eee7db; }
+body, .masthead, .home-introduction, .doctor-introduction,
+.site-footer, .mobile-menu, .contact-panel, .about-visit-details {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--pattern-surface) 91%, transparent), color-mix(in srgb, var(--pattern-surface) 91%, transparent)),
+    var(--site-pattern);
+  background-size: auto, 790px auto;
+  background-position: center top;
+  background-repeat: repeat;
+}
