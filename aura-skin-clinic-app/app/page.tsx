@@ -17,9 +17,24 @@ export default function Home() {
           <div className="hero-actions">
             <Link className="button button-glass" href="/services">Explore our services <span aria-hidden="true">↗</span></Link>
           </div>
+          <br/>
+          <section className="consulting-hours" aria-labelledby="hours-title">
+            <h2 id="hours-title">Consulting hours, every day</h2>
+            <dl>
+              <div>
+                <dt>Morning</dt>
+                <dd><time dateTime="06:45">6:45 am</time> to <time dateTime="08:00">8:00 am</time></dd>
+              </div>
+              <div>
+                <dt>Evening</dt>
+                <dd><time dateTime="16:30">4:30 pm</time> to <time dateTime="21:00">9:00 pm</time></dd>
+              </div>
+            </dl>
+          </section>
+        <br/>
           <p className="hero-location">
             <Link href="/contact">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>

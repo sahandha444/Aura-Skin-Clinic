@@ -31,7 +31,7 @@
   border-radius: 1.25rem;
   background: var(--ink);
   color: var(--ivory);
-  font-family: "Jost", Arial, sans-serif;
+  font-family: var(--font-jost);
 }
 
 .grid li:not(.wide) { aspect-ratio: 2 / 3; }
