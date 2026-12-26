@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Agraham";
+  src: url("/Agraham.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ivory: #f5f0e7;
@@ -7,6 +15,7 @@
   --muted: #c9bdb0;
   --line: #d5cbbb;
   --display: "Baskerville", "Baskervville", Georgia, serif;
+  --font-agraham: "Agraham", var(--display);
   --margin: clamp(1.25rem, 5vw, 6rem);
   --masthead-height: 5.25rem;
 }
@@ -132,27 +141,45 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 
 .home-hero {
   flex: 0 0 auto;
-  min-height: calc(100svh - var(--masthead-height));
+  height: calc(100svh - var(--masthead-height));
+  min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
   background: var(--ink);
   color: var(--ivory);
 }
 .hero-copy {
+  container-type: inline-size;
   position: relative;
   z-index: 2;
-  align-self: center;
+  isolation: isolate;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: clamp(1.25rem, 4svh, 4rem) 2rem clamp(1.25rem, 4svh, 4rem) var(--margin);
+}
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/Pattern.svg?v=2") center / cover no-repeat;
+  opacity: .09;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
+  pointer-events: none;
 }
 .home-hero h1 { margin: 0; font-weight: 400; }
 .clinic-name {
+  color: #c89b54;
   display: block;
-  font-family: var(--display), serif;
-  font-size: clamp(5rem, min(15vw, 22svh), 14rem);
-  line-height: 1.05;
+  font-family: var(--font-agraham);
+  font-size: clamp(2rem, 7cqi, 5.5rem);
+  line-height: 1.3;
   font-weight: 400;
-  letter-spacing: -.055em;
-  margin-left: -.04em;
+  letter-spacing: -.025em;
+  text-wrap: balance;
 }
 .family-care {
   display: block;
@@ -169,10 +196,38 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   letter-spacing: -.045em;
 }
 .doctor-credit {
-  margin: clamp(1rem, 3svh, 1.8rem) 0;
+  margin: .75rem 0 0;
   color: var(--muted);
-  font: italic clamp(1.25rem, 2.2vw, 2rem)/1.5 var(--display);
+  font: italic clamp(1.1rem, 2cqi, 1.5rem)/1.5 var(--display);
 }
+.hero-specialties {
+  margin: clamp(1.5rem, 4svh, 2.75rem) 0 1.5rem;
+  color: var(--ivory);
+  font-size: clamp(2rem, 1.4cqi, 1rem);
+  line-height: 1.8;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.hero-actions .button-glass {
+  min-height: 52px;
+  padding: .95rem 1.5rem;
+  border: 1px solid #d9b98d66;
+  border-radius: .5rem;
+  background: linear-gradient(135deg, #f5f0e721, #d9b98d0d);
+  color: var(--ivory);
+  box-shadow: inset 0 1px 0 #f5f0e72b, 0 6px 24px #0000001f;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.hero-actions .button-glass:is(:hover, :focus-visible) {
+  background: linear-gradient(135deg, #d9b98d38, #d9b98d18);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.button-glass > span { font-size: 1.25rem; }
 .campaign-portrait {
   position: relative;
   aspect-ratio: 5 / 6;
@@ -210,33 +265,42 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 .button-outline:hover { background: var(--bronze); color: var(--ivory); }
 .text-link { font-size: .8rem; padding-block: .4rem; border-bottom: 1px solid #c9bdb060; }
 .text-link:hover { color: var(--gold); }
-.hero-location { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: 1rem; line-height: 1.6; margin: clamp(1rem, 3svh, 3rem) 0 0; }
+.hero-location { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: 2rem; line-height: 1.6; margin: clamp(1rem, 3svh, 3rem) 0 0; }
 .hero-location a { display: inline-flex; align-items: center; gap: .5rem; transition: color 250ms ease; }
 .hero-location a:hover { color: var(--gold); }
 .hero-video {
   position: relative;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  justify-self: end;
   min-width: 0;
   min-height: 0;
   margin: 0;
   overflow: hidden;
 }
-.hero-video > img {
+.hero-video > video {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 62% center;
-  animation: treatment-pan 12s ease-in-out infinite alternate;
+  object-position: center;
 }
 .hero-video::after {
   content: "";
   position: absolute;
+  z-index: 2;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--ink), #2a201c99 15%, transparent 48%),
+    linear-gradient(90deg, var(--ink), #2a201c99 24%, transparent 58%),
     linear-gradient(0deg, #2a201cb3, transparent 40%);
   pointer-events: none;
 }
 .hero-video figcaption {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   right: var(--margin);
   bottom: 2rem;
   display: grid;
@@ -245,10 +309,6 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   font: 2rem var(--display);
 }
 .film-status { font: .65rem/1.5 Arial, sans-serif; color: #e0d7cd; }
-@keyframes treatment-pan {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
-}
 .home-introduction, .doctor-introduction {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -467,7 +527,12 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   .home-introduction h2, .home-introduction p { margin-inline: auto; }
   .home-hero { grid-template-columns: 1fr; }
   .hero-copy { padding: 1.25rem var(--margin); }
-  .clinic-name { font-size: clamp(4rem, min(18vw, 12svh), 8rem); }
+  .hero-copy::before {
+    opacity: .1;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+  }
+  .clinic-name { font-size: clamp(1.75rem, 7cqi, 3.5rem); }
   .family-care { font-size: clamp(1.1rem, 3svh, 1.7rem); margin-top: .5rem; }
   .skin-clinic { font-size: clamp(2rem, min(9vw, 6svh), 4rem); }
   .hero-location { margin-top: 1rem; }
@@ -484,7 +549,6 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-video > img { animation: none; }
   .button, .masthead, .masthead nav a, .masthead nav a::before { transition: none; }
 }
 
@@ -750,9 +814,9 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
   .menu-bars[data-open="true"] > span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .menu-bars[data-open="true"] > span:nth-child(2) { opacity: 0; transform: scaleX(0); }
   .menu-bars[data-open="true"] > span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-  .home-hero { min-height: 0; grid-template-rows: auto minmax(16rem, 42svh); }
+  .home-hero { height: auto; min-height: 0; grid-template-rows: auto minmax(16rem, 42svh); }
   .hero-copy { padding: 2rem var(--margin); }
-  .clinic-name { font-size: clamp(4.5rem, 20vw, 7.5rem); }
+  .clinic-name { font-size: clamp(1.75rem, 7cqi, 3.5rem); }
   .family-care { font-size: clamp(1.25rem, 4vw, 1.75rem); }
   .skin-clinic { font-size: clamp(2rem, 7.5vw, 3.5rem); }
   .hero-actions .button, .hero-actions .text-link { font-size: .875rem; min-height: 44px; }
@@ -807,16 +871,16 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 @media (max-width: 800px) {
   .home-hero { grid-template-rows: auto auto; padding-bottom: 0; }
   .hero-copy { padding: 2.25rem var(--margin) 1.5rem; text-align: center; }
-  .clinic-name { margin-left: 0; font-size: clamp(5rem, 22vw, 8rem); line-height: 1; }
+  .clinic-name { margin-left: 0; font-size: clamp(1.75rem, 7cqi, 3.5rem); line-height: 1.35; }
   .family-care { margin-top: .85rem; font-size: clamp(1.25rem, 4.5vw, 1.75rem); }
   .skin-clinic { margin-top: .2rem; font-size: clamp(2rem, 8vw, 3rem); }
-  .doctor-credit { margin: 1rem 0 1.5rem; font-size: 1.35rem; }
+  .doctor-credit { margin: .75rem 0 0; font-size: 1.1rem; }
   .hero-actions { max-width: 22rem; margin-inline: auto; flex-direction: column; align-items: stretch; gap: .75rem; }
   .hero-actions .button { justify-content: center; min-height: 50px; font-size: 1rem; border-radius: .3rem; }
   .hero-actions .text-link { align-self: center; display: inline-flex; align-items: center; font-size: .95rem; }
   .hero-location { justify-content: center; margin-top: 1.25rem; }
-  .hero-video { width: 100%; max-width: none; aspect-ratio: 4 / 3; min-height: 0; justify-self: stretch; border-radius: 0; }
-  .hero-video > img { object-position: 60% center; }
+  .hero-video { width: 100%; max-width: none; height: auto; aspect-ratio: 4 / 3; min-height: 0; justify-self: stretch; border-radius: 0; }
+  .hero-video > video { object-position: center; }
   .hero-video::after { background: linear-gradient(180deg, var(--ink), #2a201c80 18%, transparent 50%), linear-gradient(0deg, #2a201cd9, transparent 45%); }
   .hero-video figcaption { left: 1.25rem; right: 1.25rem; bottom: 1.25rem; text-align: left; font-size: 1.5rem; }
   .film-status { font-size: .75rem; line-height: 1.5; }

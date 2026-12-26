@@ -3,7 +3,6 @@ import Link from "next/link";
 import IntroductionReveal from "./introduction-reveal";
 import girlPortrait from "../public/logo/girl-cutout.png";
 import boyPortrait from "../public/logo/boy-cutout.png";
-import treatment from "../public/aura-treatment.webp";
 
 export default function Home() {
   return (
@@ -11,13 +10,12 @@ export default function Home() {
       <section className="home-hero" aria-labelledby="clinic-title">
         <div className="hero-copy">
           <h1 id="clinic-title">
-            <span className="clinic-name">Aura</span>
-            <span className="family-care">Family Health Care</span>
-            <span className="skin-clinic">&amp; Skin Clinic</span>
+            <span className="clinic-name">Aura Skin Clinic</span>
           </h1>
           <p className="doctor-credit">By Dr. Samantha</p>
+          <p className="hero-specialties">Skin · Hair · Laser · Body contouring</p>
           <div className="hero-actions">
-            <Link className="button button-cream" href="/services">Explore our services</Link>
+            <Link className="button button-glass" href="/services">Explore our services <span aria-hidden="true">↗</span></Link>
           </div>
           <p className="hero-location">
             <Link href="/contact">
@@ -31,17 +29,9 @@ export default function Home() {
         </div>
   
         <figure className="hero-video">
-          <Image
-            src={treatment}
-            alt="Facial treatment preview for the clinic video"
-            fill
-            sizes="(max-width: 800px) 100vw, 50vw"
-            preload
-          />
-          <figcaption>
-            <span>Inside Aura</span>
-            <span className="film-status">Video placeholder · footage to be added</span>
-          </figcaption>
+          <video autoPlay muted loop playsInline preload="auto" aria-hidden="true">
+            <source src="/home/home-video.mp4" type="video/mp4" />
+          </video>
         </figure>
       </section>
       <IntroductionReveal>
