@@ -8,12 +8,13 @@
 
 :root {
   color-scheme: light;
-  --ivory: #f5f0e7;
-  --ink: #2a201c;
+  --ivory: #fff4d6;
+  --ink: #3b2314;
   --bronze: #8b632f;
   --gold: #d9b98d;
   --muted: #c9bdb0;
   --line: #d5cbbb;
+  --saddle-brown: #8b4a1f;
   --display: "Baskerville", "Baskervville", Georgia, serif;
   --font-agraham: "Agraham", var(--display);
   --margin: clamp(1.25rem, 5vw, 6rem);
@@ -44,7 +45,7 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1.25rem var(--margin);
-  background: var(--nav-background, #f5f0e7f2);
+  background: var(--nav-background, #fff4d6);
   transition: background-color 300ms ease, color 300ms ease;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -172,7 +173,7 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 }
 .home-hero h1 { margin: 0; font-weight: 400; }
 .clinic-name {
-  color: #c89b54;
+  color: #fdb515;
   display: block;
   font-family: var(--font-agraham);
   font-size: clamp(2rem, 7cqi, 5.5rem);

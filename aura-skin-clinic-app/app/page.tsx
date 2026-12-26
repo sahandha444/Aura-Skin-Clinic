@@ -45,7 +45,7 @@ export default function Home() {
         </div>
         <div className="introduction-copy">
           <h2 id="introduction-title">
-            For women.<br />For men. <em>For you.</em>
+            For women.<br />For men. <em style={{ color: 'var(--saddle-brown)' }}>For you.</em>
           </h2>
           <p>
             We bring skin, hair, body and aesthetic care together with family
