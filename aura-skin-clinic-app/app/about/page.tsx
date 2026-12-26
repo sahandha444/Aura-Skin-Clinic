@@ -4,7 +4,7 @@ import doctor from "../../public/logo/doctor.jpeg";
 
 export const metadata: Metadata = {
   title: "About Aura | Family Healthcare & Skin Clinic in Matara",
-  description: "Meet Dr. Samantha Weththasinghe and learn about Aura Family Health Care & Skin Clinic in Isadeen Town, Matara.",
+  description: "Meet Dr. Samantha Weththasinghe and learn about Aura Family Health Care & Skin Clinic in Issadeen town, Akuressa Road, Matara, Sri Lanka.",
 };
 
 export default function About() {
@@ -12,7 +12,7 @@ export default function About() {
     <div className="about-page">
       <header className="about-heading">
         <h1>About <em>Aura</em></h1>
-        <p>Meet the doctor. Get to know the place.</p>
+        <p>Your doctor, your trusted care...</p>
       </header>
 
       <section className="about-doctor" aria-labelledby="about-doctor-title">
@@ -22,12 +22,11 @@ export default function About() {
         <div className="about-copy">
           <h2 id="about-doctor-title">Dr. Samantha Weththasinghe</h2>
           <div className="about-doctor-bio">
-            <p>
-              <ul>
-                <li><span className="about-qualification">MBBS (Karapitiya)</span></li>
-                <li><span className="about-qualification">FCAM (India)</span></li>
-              </ul>
-            Local and foreign qualifications with 20+ years of experience.</p>
+            <ul>
+              <li><span className="about-qualification">MBBS (Karapitiya)</span></li>
+              <li><span className="about-qualification">FCAM (India)</span></li>
+            </ul>
+            <p>Local and foreign qualifications with 20+ years of experience.</p>
             <p>All clinical assessments, treatment planning and procedures are performed by the doctor, ensuring professional medical supervision , patient safety and continuity of care at every stage. </p>
           </div>
         </div>
@@ -36,11 +35,11 @@ export default function About() {
       <section className="about-clinic" aria-labelledby="about-clinic-title">
         <div className="about-copy">
           <h2 id="about-clinic-title">Our clinic in Issadeen Town</h2>
-          <p>Aura is located on Sri Rathanapala Mawatha in Isadeen Town, Matara, near the Matara–Akuressa Highway.</p>
+          <p>Aura is located on Sri Rathanapala Mawatha in Issadeen town, Akuressa Road, Matara, Sri Lanka.</p>
         </div>
         <div className="about-visit-details">
           <h3>Aura Family Health Care &amp; Skin Clinic</h3>
-          <address>No. 82, Sri Rathanapala Mawatha<br />Isadeen Town, Matara<br />Sri Lanka</address>
+          <address>No. 82, Sri Rathanapala Mawatha<br />Issadeen town, Akuressa Road, Matara, Sri Lanka</address>
         </div>
       </section>
 

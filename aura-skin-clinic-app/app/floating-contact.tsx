@@ -39,6 +39,20 @@ export default function FloatingContact() {
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m7 3 3 5-2 2a15 15 0 0 0 6 6l2-2 5 3c0 3-2 4-4 4C10 21 3 14 3 7c0-2 1-4 4-4Z" /></svg>
         <span>Call us</span>
       </a>
+      <a
+        className="floating-contact-location"
+        href="https://www.google.com/maps/search/?api=1&query=AURA+Family+Health+Care+Skin+Clinic+82+Sri+Rathanapala+Mawatha+Issadeen+town+Akuressa+Road+Matara+Sri+Lanka"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Find Aura on Google Maps"
+        title="Open location in Google Maps"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <span>Location</span>
+      </a>
     </aside>
   );
 }

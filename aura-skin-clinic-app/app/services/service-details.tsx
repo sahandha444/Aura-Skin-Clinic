@@ -23,7 +23,20 @@ export default function ServiceDetails() {
       category.dispatchEvent(new Event("service-reveal"));
       if (target !== category) target.dispatchEvent(new Event("service-reveal"));
     };
-    const revealCategory = () => reveal(window.location.hash.slice(1));
+    const revealCategory = async () => {
+      const id = window.location.hash.slice(1);
+      reveal(id);
+      const target = document.getElementById(id);
+      const category = target?.closest(".service-category");
+      if (!target || !category || target === category) return;
+
+      // Fragment navigation can run while the treatment is still hidden.
+      const motions = [...category.getAnimations(), ...target.getAnimations()];
+      await Promise.allSettled(motions.map(motion => motion.finished));
+      if (target.isConnected && window.location.hash === `#${id}` && category.hasAttribute("open")) {
+        target.scrollIntoView({ block: "start" });
+      }
+    };
     revealCategory();
     window.addEventListener("hashchange", revealCategory);
     const revealLinkedCategory = (event: MouseEvent) => {
