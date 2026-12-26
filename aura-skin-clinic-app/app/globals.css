@@ -140,7 +140,7 @@ body:has(.home-hero) main {
   flex-direction: column;
   flex: 1;
 }
-h1, h2 { font-family: var(--display), serif; font-weight: 400; }
+h1, h2, h3 { font-family: var(--font-agraham), var(--display), serif; font-weight: 400; }
 
 .home-hero {
   flex: 0 0 auto;
@@ -177,9 +177,9 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 .clinic-name {
   color: #fdb515;
   display: block;
-  font-family: var(--font-agraham);
-  font-size: clamp(2rem, 7cqi, 5.5rem);
-  line-height: 1.3;
+  font-family: var(--font-agraham), var(--display), serif;
+  font-size: clamp(2rem, 6.2cqi, 4.8rem);
+  line-height: 1.12;
   font-weight: 400;
   letter-spacing: -.025em;
   text-wrap: balance;
@@ -193,21 +193,23 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 .skin-clinic {
   display: block;
   color: var(--gold);
+  font-family: var(--font-agraham), var(--display), serif;
   font-size: clamp(2.2rem, min(5.5vw, 9svh), 5.8rem);
-  font-style: italic;
+  font-style: normal;
   line-height: 1.15;
   letter-spacing: -.045em;
 }
 .doctor-credit {
   margin: .75rem 0 0;
-  color: var(--muted);
-  font: italic clamp(1.1rem, 2cqi, 1.5rem)/1.5 var(--display);
+  color: var(--gold);
+  font: clamp(1.15rem, 2cqi, 1.5rem)/1.35 var(--display), serif;
+  font-weight: 500;
 }
 .hero-specialties {
-  margin: clamp(1.5rem, 4svh, 2.75rem) 0 1.5rem;
+  margin: clamp(1.1rem, 4svh, 2.75rem) 0 1.5rem;
   color: var(--ivory);
-  font-size: clamp(2rem, 1.4cqi, 1rem);
-  line-height: 1.8;
+  font-size: clamp(1rem, 1.4cqi, 1.25rem);
+  line-height: 1.5;
   letter-spacing: .12em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -241,6 +243,8 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   object-position: center bottom;
 }
 .home-introduction .campaign-portrait {
+  width: 80%;
+  justify-self: center;
   border-radius: 50% 50% 1rem 1rem / 42% 42% 1rem 1rem;
   border: 2px solid var(--gold);
   background:
@@ -256,6 +260,7 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   transform-origin: 70% bottom;
 }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+.hero-location { font-weight: 500; }
 .button {
   display: inline-flex;
   align-items: center;
@@ -279,7 +284,7 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 .button-outline:hover { background: var(--bronze); color: var(--ivory); }
 .text-link { font-size: .8rem; padding-block: .4rem; border-bottom: 1px solid #c9bdb060; }
 .text-link:hover { color: var(--gold); }
-.hero-location { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: 2rem; line-height: 1.6; margin: clamp(1rem, 3svh, 3rem) 0 0; }
+.hero-location { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: clamp(1.5rem, 2.1cqi, 1.875rem); line-height: 1.5; margin: clamp(.75rem, 2svh, 1.5rem) 0 0; }
 .hero-location a { display: inline-flex; align-items: center; gap: .5rem; transition: color 250ms ease; }
 .hero-location a:hover { color: var(--gold); }
 .hero-video {
@@ -336,6 +341,7 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   grid-template-columns: 1fr 1.4fr 1fr;
   grid-template-areas: "woman copy man";
   gap: clamp(1rem, 2.5vw, 3rem);
+  margin-top: clamp(1.25rem, 3vw, 3rem);
   padding-top: clamp(1.8rem, 4.2vw, 4.2rem);
 }
 .home-introduction h2, .doctor-introduction h2 {
@@ -346,6 +352,9 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   letter-spacing: -.035em;
 }
 .home-introduction h2 em { color: var(--bronze); }
+.home-introduction h2 { width: max-content; text-align: left; }
+.introduction-kicker { display: block; margin: 0 0 .45em .08em; font-family: "Jost", "DM Sans", sans-serif; font-size: .55em; font-weight: 700; line-height: 1.2; letter-spacing: .02em; }
+.home-introduction h2 > span:last-child { display: block; }
 .introduction-copy { grid-area: copy; display: grid; gap: 1.5rem; text-align: center; }
 .home-introduction p, .doctor-introduction p {
   margin: 0;
@@ -372,17 +381,19 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   color: var(--bronze);
   font-family: var(--display), serif;
   font-size: 1.4em;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
 }
 .doctor-experience {
   white-space: nowrap;
+  font-family: "Jost", "DM Sans", Arial, sans-serif;
+  font-weight: 700;
 }
 .doctor-experience-number { font-size: 1.15em; }
 /* Treatment category panels */
 .services { --category-card-height: clamp(16rem, calc(100svh - 21rem), 25rem); padding: clamp(2rem, 4svh, 3rem) var(--margin) 5rem; }
 .services-heading, .contact-heading { max-width: 48rem; margin: 0 auto 2rem; text-align: center; }
-.services-heading h1, .contact-heading h1 { font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.15; margin: 0 0 .75rem; }
+.services-heading h1, .contact-heading h1 { font-size: clamp(2.3rem, 4.15vw, 3.22rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.15; margin: 0 0 .75rem; }
 .services-heading > p:last-child { margin: 0; color: #66574c; font-size: 1rem; line-height: 1.7; }
 .categories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 2rem); max-width: 100rem; margin-inline: auto; }
 .category-card { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-width: 0; min-height: var(--category-card-height, clamp(20rem, 26vw, 25rem)); overflow: hidden; border-radius: 1.25rem; background: var(--ink); color: var(--ivory); }
@@ -407,10 +418,12 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 .card-toggle > summary { position: absolute; inset: 0; cursor: pointer; list-style: none; }
 .card-toggle > summary::-webkit-details-marker { display: none; }
 .category-copy { position: absolute; inset: auto 0 0; display: grid; gap: .65rem; padding: 2rem; transition: opacity 200ms ease; }
-.category-copy strong { font: 400 clamp(2rem, 3vw, 3rem)/1.05 var(--display); }
+.category-copy strong { font: 400 clamp(1.84rem, 2.76vw, 2.76rem)/1.05 var(--font-agraham), var(--display), serif; }
 .category-copy > span { font-size: .9rem; line-height: 1.5; }
 .category-services { position: absolute; inset: 1.25rem; margin: 0; padding: .4rem; list-style: none; overflow-y: auto; overscroll-behavior: contain; visibility: var(--list-visibility, hidden); opacity: var(--list-opacity, 0); transform: translateY(var(--list-offset, .75rem)); transition: opacity 260ms ease var(--list-delay, 0ms), transform 320ms ease var(--list-delay, 0ms); }
 .category-services {
+  font-family: "Jost", "DM Sans", Arial, sans-serif;
+  font-weight: 500;
   scrollbar-width: thin;
   scrollbar-color: rgb(255 255 255 / 72%) rgb(255 255 255 / 12%);
 }
@@ -432,11 +445,14 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   .category-copy, .category-services { transition: none; }
 }
 .service-details { max-width: 74rem; margin: clamp(3rem, 6vw, 6rem) auto 0; }
+.service-details, .service-details h2, .service-details h3 {
+  font-family: "Jost", "DM Sans", Arial, sans-serif;
+}
 .service-category { border-top: 1px solid var(--line); scroll-margin-top: 9rem; }
 .service-category:last-child { border-bottom: 1px solid var(--line); }
 .service-category-heading { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.75rem 0; cursor: pointer; list-style: none; }
 .service-category-heading::-webkit-details-marker, .treatment-detail > summary::-webkit-details-marker { display: none; }
-.service-category-heading h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin: 0; color: var(--bronze); }
+.service-category-heading h2 { font-size: clamp(1.61rem, 2.76vw, 2.3rem); margin: 0; color: var(--bronze); }
 .accordion-icon {
   display: grid;
   place-items: center;
@@ -488,6 +504,11 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
   margin-inline-start: clamp(1rem, 3vw, 3rem);
   padding: 0 0 2rem clamp(.75rem, 1.5vw, 1.5rem);
   border-inline-start: 1px solid var(--line);
+}
+.service-treatment-list > .treatment-name,
+.treatment-detail > summary h3,
+.family-service-list li {
+  font-weight: 700;
 }
 .treatment-detail { border-block: 1px solid var(--line); }
 .treatment-detail > summary { display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; align-items: center; gap: 1rem; list-style: none; cursor: pointer; padding: 1.25rem 0; }
@@ -832,7 +853,7 @@ h1, h2 { font-family: var(--display), serif; font-weight: 400; }
 .mobile-menu-top { display: flex; justify-content: flex-end; align-items: center; height: var(--masthead-height); padding: env(safe-area-inset-top) var(--margin) 0; }
 .mobile-menu-content { display: grid; align-content: center; min-height: calc(100dvh - var(--masthead-height)); max-width: 24rem; margin-inline: auto; padding: 1rem var(--margin) max(4rem, env(safe-area-inset-bottom)); }
 .masthead .mobile-navigation { display: flex; flex-direction: column; align-items: stretch; gap: .45rem; }
-.masthead .mobile-navigation a { --link-order: 0; display: flex; align-items: center; justify-content: center; min-height: 56px; border: 0; padding: .85rem .75rem; font: 400 clamp(1.25rem, 3.5svh, 1.5rem)/1.4 var(--display), serif; font-style: normal; letter-spacing: .025em; transition: color 300ms ease; }
+.masthead .mobile-navigation a { --link-order: 0; display: flex; align-items: center; justify-content: center; min-height: 56px; border: 0; padding: .85rem .75rem; font: 500 clamp(1.25rem, 3.5svh, 1.5rem)/1.4 "Jost", "DM Sans", Arial, sans-serif; font-style: normal; letter-spacing: .025em; transition: color 300ms ease; }
 .masthead .mobile-navigation a::before { content: none; }
 .masthead .mobile-navigation a[aria-current="page"] { color: var(--bronze); font-style: normal; }
 .mobile-navigation a > span { position: relative; isolation: isolate; padding-block: .2rem; transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
@@ -866,7 +887,7 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
   .skin-clinic { font-size: clamp(2rem, 7.5vw, 3.5rem); }
   .hero-actions .button, .hero-actions .text-link { font-size: .875rem; min-height: 44px; }
   .hero-actions .button { gap: 1rem; }
-  .hero-location { font-size: 1rem; }
+  .hero-location { font-size: 1.6875rem; }
   .film-status { font-size: .75rem; }
   .doctor-portrait { max-width: 25rem; }
   .doctor-copy .button { justify-self: center; }
@@ -934,7 +955,7 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
   .introduction-copy { gap: 1.25rem; }
   .home-introduction h2, .doctor-introduction h2 { font-size: clamp(2rem, 7vw, 3rem); }
   .home-introduction p { max-width: 36ch; line-height: 1.75; }
-  .home-introduction .campaign-portrait { width: 100%; max-width: 16rem; justify-self: center; aspect-ratio: 5 / 6; }
+  .home-introduction .campaign-portrait { width: 80%; max-width: 16rem; justify-self: center; aspect-ratio: 5 / 6; }
   .introduction-copy .button { width: 100%; max-width: 21rem; min-width: 0; min-height: 48px; padding: .85rem 1rem; font-size: 1rem; border-radius: .3rem; }
   .doctor-introduction { padding: 2.5rem var(--margin) 3rem; gap: 1.5rem; }
   .doctor-portrait { max-width: 20rem; }
@@ -998,15 +1019,18 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 
 /* About Aura */
 .about-page { max-width: 88rem; margin-inline: auto; padding: clamp(2rem, 4svh, 3rem) var(--margin) 0; }
+.about-page, .about-page h1, .about-page h2, .about-page h3 {
+  font-family: "Jost", "DM Sans", Arial, sans-serif;
+}
 .about-heading { max-width: 48rem; margin: 0 auto 2.5rem; text-align: center; }
-.about-heading h1 { margin: 0 0 .75rem; font: 400 clamp(2.5rem, 4.5vw, 3.5rem)/1.15 var(--display), serif; letter-spacing: -.03em; }
+.about-heading h1 { margin: 0 0 .75rem; font: 400 clamp(2.3rem, 4.15vw, 3.22rem)/1.15 var(--font-agraham), var(--display), serif; letter-spacing: -.03em; }
 .about-heading em { color: var(--bronze); font-weight: 400; }
 .about-heading > p { margin: 0; color: #66574c; font-size: 1rem; line-height: 1.7; }
 .about-doctor { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-bottom: clamp(3rem, 6vw, 5rem); }
 .about-doctor-photo { margin: 0; min-width: 0; }
 .about-doctor-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .6rem; }
 .about-copy { min-width: 0; }
-.about-copy h2 { margin: 0 0 .85rem; color: var(--ink); font-family: inherit; font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 500; line-height: 1.5; letter-spacing: normal; overflow-wrap: break-word; }
+.about-copy h2 { margin: 0 0 .85rem; color: var(--ink); font-family: var(--font-agraham), var(--display), serif; font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 500; line-height: 1.5; letter-spacing: normal; overflow-wrap: break-word; }
 .about-copy > p { color: #66574c; font-size: 1rem; line-height: 1.85; margin: 0 0 1.25rem; }
 .about-doctor-bio { max-width: 64ch; }
 .about-doctor-bio p { margin: 0; color: #66574c; font-size: 1rem; line-height: 1.85; }
@@ -1014,7 +1038,7 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 .about-qualification { color: var(--bronze); font-weight: 400; }
 .about-clinic { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
 .about-visit-details { padding: clamp(1.5rem, 3vw, 2.5rem); background: #eee7db; border-radius: .5rem; align-self: center; }
-.about-visit-details h3 { margin: 0 0 .85rem; font-family: inherit; font-size: 1.1rem; font-weight: 500; line-height: 1.5; }
+.about-visit-details h3 { margin: 0 0 .85rem; font-family: var(--font-agraham), var(--display), serif; font-size: 1.1rem; font-weight: 500; line-height: 1.5; }
 .about-visit-details address { font-style: normal; font-size: 1rem; line-height: 1.85; color: #66574c; }
 @media (min-width: 701px) {
   .about-page { padding-top: clamp(1rem, 3svh, 2rem); }

@@ -22,8 +22,13 @@ export default function About() {
         <div className="about-copy">
           <h2 id="about-doctor-title">Dr. Samantha Weththasinghe</h2>
           <div className="about-doctor-bio">
-            <p>Our clinic in Matara is led by Dr. Samantha Weththasinghe, whose qualifications include <span className="about-qualification">MBBS (Karapitiya)</span> and <span className="about-qualification">FCAM (India)</span>.</p>
-            <p>Most of our treatments are carried out personally by Dr. Samantha Weththasinghe, with selected aesthetic treatments provided by other members of our team.</p>
+            <p>
+              <ul>
+                <li><span className="about-qualification">MBBS (Karapitiya)</span></li>
+                <li><span className="about-qualification">FCAM (India)</span></li>
+              </ul>
+            Local and foreign qualifications with 20+ years of experience.</p>
+            <p>All clinical assessments, treatment planning and procedures are performed by the doctor, ensuring professional medical supervision , patient safety and continuity of care at every stage. </p>
           </div>
         </div>
       </section>

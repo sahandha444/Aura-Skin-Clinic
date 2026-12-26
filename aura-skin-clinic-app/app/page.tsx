@@ -45,7 +45,8 @@ export default function Home() {
         </div>
         <div className="introduction-copy">
           <h2 id="introduction-title">
-            For women.<br />For men. For everyone.
+            <span className="introduction-kicker">For</span>
+            <span>Men &amp; Women</span>
           </h2>
           <p>
             At Aura skin, hair, & cosmetic clinic, we bring together professional skin care, hair care, laser treatments, aesthetic and body-contouring services alongside family healthcare.
