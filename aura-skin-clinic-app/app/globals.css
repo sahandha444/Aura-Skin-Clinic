@@ -952,8 +952,8 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 /* A more focused homepage and compact footer on phones and small tablets. */
 @media (max-width: 800px) {
   .home-hero {
-    min-height: 0;
-    grid-template-rows: auto auto;
+    min-height: calc(100dvh - var(--masthead-height));
+    grid-template-rows: 1fr auto;
     grid-template-columns: minmax(0, 1fr);
     padding-bottom: 0;
     isolation: isolate;
@@ -961,10 +961,11 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
   .hero-copy { display: contents; }
   .hero-intro {
     grid-area: 1 / 1;
+    align-self: center;
     container-type: inline-size;
     position: relative;
     z-index: 2;
-    padding: clamp(1rem, 3svh, 2rem) var(--margin) 1rem;
+    padding: 1rem var(--margin);
     text-align: center;
   }
   .hero-visit-details {
@@ -974,7 +975,7 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
     align-self: end;
     margin: 0;
     --contact-space: 5rem;
-    padding: 2.5rem 0 1rem;
+    padding: 2.5rem 0 calc(1rem + env(safe-area-inset-bottom));
     background: linear-gradient(transparent, #1e11109e 32%, #1e1110c9);
     text-shadow: 0 1px 4px #1e1110;
   }
@@ -1070,6 +1071,9 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 }
 
 /* Contact shortcuts appear one second after the initial page load. */
+@media (max-width: 800px) {
+  body:has(.home-hero) .floating-contact { bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+}
 .floating-contact { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 20; display: grid; gap: .65rem; transition: opacity 220ms ease, transform 220ms ease, visibility 220ms; }
 .floating-contact[data-hidden="true"] { opacity: 0; transform: translateY(.75rem); visibility: hidden; pointer-events: none; }
 .floating-contact a { display: flex; align-items: center; gap: .7rem; min-height: 52px; padding: .85rem 1.1rem; border: 1px solid #ffffff33; border-radius: 2rem; color: #fff; box-shadow: 0 4px 18px #00000026; font-size: .9rem; animation: contact-slide-in 650ms cubic-bezier(.16, 1, .3, 1) both; transition: box-shadow 200ms ease, filter 200ms ease; }
