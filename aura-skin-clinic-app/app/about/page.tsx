@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import doctor from "../../public/logo/doctor.jpeg";
+import clinicFront from "../../public/about/clinic1.jpg";
+import clinicEntrance from "../../public/about/clinic2.jpg";
 
 export const metadata: Metadata = {
   title: "About Aura | Family Healthcare & Skin Clinic in Matara",
@@ -35,11 +37,19 @@ export default function About() {
       <section className="about-clinic" aria-labelledby="about-clinic-title">
         <div className="about-copy">
           <h2 id="about-clinic-title">Our clinic in Issadeen Town</h2>
-          <p>Aura is located on Sri Rathanapala Mawatha in Issadeen town, Akuressa Road, Matara, Sri Lanka.</p>
+          <p>Aura is located at No. 82, Sri Rathanapala Mawatha in Issadeen town, Akuressa Road, Matara, Sri Lanka.</p>
         </div>
-        <div className="about-visit-details">
-          <h3>Aura Family Health Care &amp; Skin Clinic</h3>
-          <address>No. 82, Sri Rathanapala Mawatha<br />Issadeen town, Akuressa Road, Matara, Sri Lanka</address>
+        <div className="about-clinic-photos">
+          <Image
+            src={clinicFront}
+            alt="Front of Aura Clinic with its red sign and window displays"
+            sizes="(max-width: 700px) 52vw, (max-width: 1150px) 30vw, 21rem"
+          />
+          <Image
+            src={clinicEntrance}
+            alt="Street view of the steps leading to Aura Clinic’s entrance"
+            sizes="(max-width: 700px) 38vw, (max-width: 1150px) 22vw, 15rem"
+          />
         </div>
       </section>
 

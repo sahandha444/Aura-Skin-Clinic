@@ -442,6 +442,10 @@ h1, h2, h3 { font-family: var(--font-agraham), var(--display), serif; font-weigh
 .card-toggle > summary::-webkit-details-marker { display: none; }
 .category-copy { position: absolute; inset: auto 0 0; display: grid; gap: .65rem; padding: 2rem; transition: opacity 200ms ease; }
 .category-copy strong { font: 400 clamp(1.84rem, 2.76vw, 2.76rem)/1.05 var(--font-agraham), var(--display), serif; }
+.category-card:has(.category-photo-family-healthcare) .category-copy strong {
+  font-size: clamp(1.5rem, 2.25vw, 2.25rem);
+  line-height: 1.8;
+}
 .category-copy > span { font-size: .9rem; line-height: 1.5; }
 .category-services { position: absolute; inset: 1.25rem; margin: 0; padding: .4rem; list-style: none; overflow-y: auto; overscroll-behavior: contain; visibility: var(--list-visibility, hidden); opacity: var(--list-opacity, 0); transform: translateY(var(--list-offset, .75rem)); transition: opacity 260ms ease var(--list-delay, 0ms), transform 320ms ease var(--list-delay, 0ms); }
 .category-services {
@@ -1114,16 +1118,26 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 .about-doctor-bio p + p { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .about-qualification { color: var(--bronze); font-weight: 400; }
 .about-clinic { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
-.about-visit-details { padding: clamp(1.5rem, 3vw, 2.5rem); background: #eee7db; border-radius: .5rem; align-self: center; }
-.about-visit-details h3 { margin: 0 0 .85rem; font-family: var(--font-agraham), var(--display), serif; font-size: 1.1rem; font-weight: 500; line-height: 1.5; }
-.about-visit-details address { font-style: normal; font-size: 1rem; line-height: 1.85; color: #66574c; }
+.about-clinic h2 { text-wrap: balance; line-height: 1.85; }
+.about-clinic-photos {
+  display: grid;
+  grid-template-columns: 1.39fr 1fr;
+  gap: clamp(.5rem, 1.2vw, 1rem);
+}
+.about-clinic-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .6rem;
+  box-shadow: 0 0 0 1px var(--gold), 0 6px 16px #3b231416;
+}
 @media (min-width: 701px) {
   .about-page { padding-top: clamp(1rem, 3svh, 2rem); }
   .about-heading { margin-bottom: clamp(2rem, 5svh, 2.5rem); }
   .about-doctor, .about-clinic { max-width: 64rem; margin-inline: auto; gap: clamp(2rem, 4vw, 4rem); }
   .about-doctor { --about-portrait-size: clamp(12rem, calc((100svh - 18rem) * .8), 22.4rem); grid-template-columns: minmax(0, min(34%, var(--about-portrait-size))) minmax(0, 1fr); padding-bottom: clamp(1.5rem, 4svh, 2rem); }
   .about-doctor-photo { width: 100%; }
-  .about-clinic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-block: clamp(2rem, 4vw, 3rem); }
+  .about-clinic { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; padding-block: clamp(2rem, 4vw, 3rem); }
   .about-clinic .about-copy > p { margin-bottom: 0; }
 }
 @media (max-width: 700px) {
@@ -1136,9 +1150,8 @@ body, .home-introduction, .doctor-introduction {
   --pattern-surface: var(--ivory);
 }
 .contact-panel { --pattern-surface: #fffcf7; }
-.about-visit-details { --pattern-surface: #eee7db; }
 body, .home-introduction, .doctor-introduction,
-.contact-panel, .about-visit-details {
+.contact-panel {
   background-image:
     linear-gradient(color-mix(in srgb, var(--pattern-surface) 91%, transparent), color-mix(in srgb, var(--pattern-surface) 91%, transparent)),
     var(--site-pattern);
