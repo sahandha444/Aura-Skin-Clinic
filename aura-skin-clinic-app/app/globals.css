@@ -1052,6 +1052,7 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
   .footer-contact address { font-size: 1rem; line-height: 1.7; }
   .footer-contact-list { width: max-content; max-width: 100%; gap: .65rem; margin-inline: auto; }
   .footer-contact-item { gap: .85rem; padding: .25rem 0; font-size: .95rem; min-height: 44px; }
+  .footer-contact-item:not(.footer-contact-location) { justify-content: center; text-align: center; }
   .footer-contact-list a:is(:hover, :focus-visible) { color: var(--gold); }
   .footer-links { grid-area: links; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .25rem .5rem; width: 100%; padding: 1.5rem 0 0; border-top: 1px solid #ffffff1c; }
   .footer-links h2 { flex-basis: 100%; margin: 0 0 .5rem; font-size: 1.25rem; }
@@ -1143,6 +1144,8 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 @media (max-width: 700px) {
   .about-doctor, .about-clinic { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .about-doctor-photo { width: 80%; max-width: 22.4rem; justify-self: center; }
+  .about-doctor .about-copy h2 { text-align: center; }
+  .about-doctor-bio ul { padding-inline-start: 0; list-style-position: inside; text-align: center; }
 }
 
 /* Share the hero artwork across page surfaces without covering media or controls. */
