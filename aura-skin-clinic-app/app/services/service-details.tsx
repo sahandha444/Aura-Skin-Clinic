@@ -9,6 +9,45 @@ import { aestheticTreatmentDetails, bodyTreatmentDetails, hairTreatmentDetails, 
 
 export default function ServiceDetails() {
   useEffect(() => {
+    const timers = new Map<HTMLDetailsElement, number>();
+    const cancelClose = (panel: HTMLDetailsElement) => {
+      window.clearTimeout(timers.get(panel));
+      timers.delete(panel);
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const panel = entry.target as HTMLDetailsElement;
+        cancelClose(panel);
+        if (entry.isIntersecting || !panel.open) continue;
+        timers.set(panel, window.setTimeout(() => {
+          timers.delete(panel);
+          panel.dispatchEvent(new Event("service-collapse"));
+        }, 2000));
+      }
+    });
+
+    const panels = document.querySelectorAll<HTMLDetailsElement>(".treatment-detail");
+    const trackPanel = (panel: HTMLDetailsElement) => {
+      if (panel.open) {
+        observer.observe(panel);
+      } else {
+        observer.unobserve(panel);
+        cancelClose(panel);
+      }
+    };
+    const onToggle = (event: Event) => trackPanel(event.currentTarget as HTMLDetailsElement);
+    panels.forEach(panel => {
+      panel.addEventListener("toggle", onToggle);
+      trackPanel(panel);
+    });
+    return () => {
+      observer.disconnect();
+      panels.forEach(panel => panel.removeEventListener("toggle", onToggle));
+      timers.forEach(timer => window.clearTimeout(timer));
+    };
+  }, []);
+
+  useEffect(() => {
     const collapseOtherCategories = (event: Event) => {
       const expanded = (event as CustomEvent<HTMLDetailsElement>).detail;
       document.querySelectorAll<HTMLDetailsElement>(".service-category").forEach(category => {
