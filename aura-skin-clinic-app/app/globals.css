@@ -1145,7 +1145,7 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
   .about-doctor, .about-clinic { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .about-doctor-photo { width: 80%; max-width: 22.4rem; justify-self: center; }
   .about-doctor .about-copy h2 { text-align: center; }
-  .about-doctor-bio ul { padding-inline-start: 0; list-style-position: inside; text-align: center; }
+  .about-doctor-bio ul { padding-inline-start: 0; list-style: none; text-align: center; }
 }
 
 /* Share the hero artwork across page surfaces without covering media or controls. */
