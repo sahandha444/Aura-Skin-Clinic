@@ -165,6 +165,8 @@ h1, h2, h3 { font-family: var(--font-agraham), var(--display), serif; font-weigh
   justify-content: center;
   padding: clamp(1.25rem, 4svh, 4rem) 2rem clamp(1.25rem, 4svh, 4rem) var(--margin);
 }
+.hero-intro { min-width: 0; }
+.hero-visit-details { margin-top: 1rem; }
 .home-hero::before {
   content: "";
   position: absolute;
@@ -213,7 +215,7 @@ h1, h2, h3 { font-family: var(--font-agraham), var(--display), serif; font-weigh
   text-transform: uppercase;
   text-wrap: balance;
 }
-.hero-actions .button-glass {
+.button.button-glass {
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   min-height: 52px;
@@ -225,12 +227,11 @@ h1, h2, h3 { font-family: var(--font-agraham), var(--display), serif; font-weigh
   font-size: 1.125rem;
   line-height: 1.4;
 }
-.hero-actions .button-glass:is(:hover, :focus-visible) {
+.button-glass:is(:hover, :focus-visible) {
   background: rgb(255 255 255 / 10%);
   border-color: var(--gold);
   color: var(--gold);
 }
-.button-glass > span { font-size: 1.25rem; }
 .consulting-hours {
   width: min(100%, 31.5rem);
   margin-top: clamp(1rem, 3svh, 2rem);
@@ -610,7 +611,7 @@ h1, h2, h3 { font-family: var(--font-agraham), var(--display), serif; font-weigh
   .doctor-introduction { grid-template-columns: 1fr; }
   .home-introduction {
     grid-template-columns: 1fr 1fr;
-    grid-template-areas: "woman man" "copy copy";
+    grid-template-areas: "title title" "woman man" "description description" "action action";
   }
   .home-introduction h2, .home-introduction p { margin-inline: auto; }
   .home-hero { grid-template-columns: 1fr; }
@@ -880,8 +881,10 @@ h1, h2, h3 { font-family: var(--font-agraham), var(--display), serif; font-weigh
 /* Allow grid and flex children to shrink to narrow viewports. */
 main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .contact-panel, .footer-columns > * { min-width: 0; }
 @media (max-width: 800px) {
-  :root { --masthead-height: calc(4.75rem + env(safe-area-inset-top)); }
-  .masthead { flex-direction: row; align-items: center; padding: calc(.75rem + env(safe-area-inset-top)) var(--margin) .75rem; gap: 1rem; }
+  :root { --masthead-height: calc(3.5rem + env(safe-area-inset-top)); }
+  .masthead { padding: calc(.375rem + env(safe-area-inset-top)) var(--margin) .375rem; gap: 1rem; }
+  .masthead .wordmark img { width: 84px; }
+  .masthead .wordmark sup { font-size: 1rem; }
   .masthead .desktop-navigation { display: none; }
   .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 8px; border: 0; border-radius: 0; background: transparent; color: var(--nav-link, var(--ink)); font: inherit; cursor: pointer; }
   .menu-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
@@ -948,24 +951,81 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 
 /* A more focused homepage and compact footer on phones and small tablets. */
 @media (max-width: 800px) {
-  .home-hero { grid-template-rows: auto auto; padding-bottom: 0; }
-  .hero-copy { padding: 1.25rem var(--margin) 1rem; text-align: center; }
-  .clinic-name { margin-left: 0; font-size: clamp(1.4rem, 6cqi, 2.5rem); line-height: 1.25; }
+  .home-hero {
+    min-height: 0;
+    grid-template-rows: auto auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0;
+    isolation: isolate;
+  }
+  .hero-copy { display: contents; }
+  .hero-intro {
+    grid-area: 1 / 1;
+    container-type: inline-size;
+    position: relative;
+    z-index: 2;
+    padding: clamp(1rem, 3svh, 2rem) var(--margin) 1rem;
+    text-align: center;
+  }
+  .hero-visit-details {
+    grid-area: 2 / 1;
+    position: relative;
+    z-index: 2;
+    align-self: end;
+    margin: 0;
+    --contact-space: 5rem;
+    padding: 2.5rem 0 1rem;
+    background: linear-gradient(transparent, #1e11109e 32%, #1e1110c9);
+    text-shadow: 0 1px 4px #1e1110;
+  }
+  .hero-visit-details .consulting-hours {
+    width: min(20rem, 100% - 2 * (var(--contact-space) - .5rem));
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-visit-details .consulting-hours h2 { font-size: .65rem; letter-spacing: clamp(.04em, 1vw - 2.7px, .12em); color: #ffe0b9; text-wrap: balance; }
+  .hero-visit-details .consulting-hours dl > div { font-size: clamp(.75rem, 3.7vw, .825rem); padding-block: .35rem; column-gap: .25rem; }
+  .hero-visit-details .hero-location {
+    justify-content: center;
+    margin: .55rem 0 0;
+    font-size: min(3.6vw, .85rem);
+    line-height: 1.4;
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+  .hero-location a { gap: .35em; }
+  .hero-location svg { width: 1.25em; height: 1.25em; flex-shrink: 0; }
+  .clinic-name { margin-left: 0; font-size: clamp(1.3rem, 8.2cqi, 3.25rem); line-height: 1.35; }
   .family-care { margin-top: .85rem; font-size: clamp(1.25rem, 4.5vw, 1.75rem); }
   .skin-clinic { margin-top: .2rem; font-size: clamp(2rem, 8vw, 3rem); }
-  .doctor-credit { margin: .5rem 0 0; font-size: 1rem; }
-  .hero-specialties { margin: 1rem 0; font-size: clamp(.75rem, 2.8vw, 1rem); line-height: 1.5; letter-spacing: .08em; }
-  .hero-actions { max-width: 22rem; margin-inline: auto; flex-direction: column; align-items: stretch; gap: .75rem; }
-  .hero-actions .button { justify-content: center; min-height: 50px; font-size: 1rem; border-radius: .3rem; }
+  .doctor-credit { margin: .4rem 0 0; font-size: .85rem; }
+  .hero-specialties { margin: .65rem 0; font-size: clamp(.7rem, 2.8vw, .85rem); line-height: 1.5; letter-spacing: .06em; }
+  .hero-actions { justify-content: center; }
+  .hero-actions .button { min-height: 38px; padding: .5rem 1rem; font-size: .825rem; border-radius: .3rem; }
   .hero-actions .text-link { align-self: center; display: inline-flex; align-items: center; font-size: .95rem; }
-  .hero-location { justify-content: center; margin-top: .75rem; }
-  .hero-video { width: 100%; max-width: none; height: auto; min-height: 0; justify-self: stretch; clip-path: ellipse(150% 145% at 50% 145%); }
-  .hero-video > video { object-position: center; }
+  .hero-video {
+    grid-area: 2 / 1;
+    width: 100%;
+    align-self: end;
+    clip-path: ellipse(150% 145% at 50% 145%);
+  }
+  .hero-video > video { position: absolute; inset: 0; }
   .hero-video figcaption { left: 1.25rem; right: 1.25rem; bottom: 1.25rem; text-align: left; font-size: 1.5rem; }
   .film-status { font-size: .75rem; line-height: 1.5; }
-  .home-introduction { grid-template-areas: "copy copy" "woman man"; gap: 2rem 1rem; padding: 3rem var(--margin) 2rem; }
-  .introduction-copy { gap: 1.25rem; }
+  .home-introduction { grid-template-areas: "title title" "woman man" "description description" "action action"; gap: 2rem 1rem; padding: 3rem var(--margin) 2rem; }
+  .home-introduction .introduction-copy {
+    display: contents;
+  }
+  .home-introduction .introduction-copy > h2 { grid-area: title; }
+  .home-introduction .introduction-copy > p { grid-area: description; }
+  .home-introduction .introduction-copy > .button { grid-area: action; justify-self: center; }
+  .home-introduction[data-reveal] .introduction-copy {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
   .home-introduction h2, .doctor-introduction h2 { font-size: clamp(2rem, 7vw, 3rem); }
+  .home-introduction h2 { max-width: 100%; font-size: clamp(1.5rem, 8.5cqi, 3rem); }
   .home-introduction p { max-width: 36ch; line-height: 1.75; }
   .home-introduction .campaign-portrait { width: 80%; max-width: 16rem; justify-self: center; aspect-ratio: 5 / 6; }
   .introduction-copy .button { width: 100%; max-width: 21rem; min-width: 0; min-height: 48px; padding: .85rem 1rem; font-size: 1rem; border-radius: .3rem; }
@@ -1019,6 +1079,9 @@ main, .hero-copy, .introduction-copy, .doctor-copy, .treatment-description, .con
 .floating-contact a svg { flex-shrink: 0; width: 23px; height: 23px; }
 .floating-contact a:is(:hover, :focus-visible) { filter: brightness(1.12); box-shadow: 0 6px 22px #00000040; }
 @keyframes contact-slide-in { from { opacity: 0; transform: translateX(calc(100% + 2rem)); } to { opacity: 1; transform: translateX(0); } }
+@media (min-width: 601px) and (max-width: 800px) {
+  .hero-visit-details { --contact-space: 11rem; }
+}
 @media (max-width: 600px) {
   .floating-contact { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); }
   .floating-contact a { width: 52px; height: 52px; justify-content: center; padding: 0; border-radius: 50%; pointer-events: auto; }

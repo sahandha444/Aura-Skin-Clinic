@@ -91,7 +91,7 @@ export default function ServiceDetails() {
                         rel="noopener noreferrer"
                         aria-label={`Ask more about ${service} on WhatsApp`}
                       >
-                        Ask more about this <span aria-hidden="true">↗</span>
+                        Ask more about this
                       </a>
                     </div>
                     <BeforeAfter

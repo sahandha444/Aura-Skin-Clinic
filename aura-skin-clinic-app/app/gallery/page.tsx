@@ -34,7 +34,7 @@ export default function Gallery() {
               />
               <span className={styles.caption}>
                 <strong>{photo.title}</strong>
-                <span>View {photo.service.toLowerCase()} <span aria-hidden="true">↗</span></span>
+                <span>View {photo.service.toLowerCase()}</span>
               </span>
             </Link>
           </li>

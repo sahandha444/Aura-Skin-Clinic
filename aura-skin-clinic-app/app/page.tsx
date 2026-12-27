@@ -9,15 +9,17 @@ export default function Home() {
     <>
       <section className="home-hero" aria-labelledby="clinic-title">
         <div className="hero-copy">
+          <div className="hero-intro">
           <h1 id="clinic-title">
             <span className="clinic-name">Aura Skin Clinic</span>
           </h1>
           <p className="doctor-credit">By Dr. Samantha</p>
           <p className="hero-specialties">Skin · Hair · Laser · Body contouring</p>
           <div className="hero-actions">
-            <Link className="button button-glass" href="/services">Explore our services <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-glass" href="/services">Explore our services</Link>
           </div>
-          <br/>
+          </div>
+          <div className="hero-visit-details">
           <section className="consulting-hours" aria-labelledby="hours-title">
             <h2 id="hours-title">Consulting hours, every day</h2>
             <dl>
@@ -31,16 +33,16 @@ export default function Home() {
               </div>
             </dl>
           </section>
-        <br/>
           <p className="hero-location">
             <Link href="/contact">
             <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
-            Issadeen town, Akuressa Road, Matara, Sri Lanka
+            <span>Issadeen town, Akuressa Road, Matara, Sri&nbsp;Lanka</span>
             </Link>
           </p>
+          </div>
         </div>
   
         <figure className="hero-video">
